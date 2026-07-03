@@ -1,0 +1,17 @@
+# AI Director & emergent time-law tuning.
+
+[director]
+decision_interval = 4.0     # seconds between the Director "thinking"
+pressure_growth = 0.03      # tension gained per second
+kill_escalation = 0.08      # tension gained per player kill
+hit_relief = 0.05           # tension released when the Director lands a hit
+
+[player_model]
+style_half_life_secs = 5.0  # decay of the "recent style" signal
+heatmap_dim = 4             # NxN spatial heatmap resolution
+
+[rules]
+# Emergent laws are invented under pressure. Above this threshold the world
+# gets to write HARSH laws (energy drains, chaos, haste-aging).
+harsh_threshold = 0.5
+max_laws = 32

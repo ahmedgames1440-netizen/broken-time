@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/chronocore",
+    "crates/broken-time-bevy",
+]
+
+# By default we only build/test the engine-agnostic core.
+# The Bevy front-end is heavy (GPU + hundreds of crates) and is opt-in:
+#   cargo run -p broken-time-bevy
+default-members = ["crates/chronocore"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["ahmedgames1440"]
+repository = "https://github.com/ahmedgames1440-netizen/broken-time"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

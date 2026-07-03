@@ -1,0 +1,20 @@
+[package]
+name = "broken-time-bevy"
+description = "Bevy front-end (renderer + input) for Broken Time. Draws whatever chronocore simulates."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+chronocore = { path = "../chronocore" }
+# Heavy, GPU-backed deps — this crate is opt-in and is NOT built by the
+# workspace's default `cargo test`. Run it explicitly:
+#   cargo run -p broken-time-bevy --release
+bevy = "0.14"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+[features]
+default = []

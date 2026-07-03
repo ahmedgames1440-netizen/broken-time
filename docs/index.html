@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#05060d" />
+<title>الزمن المكسور — Broken Time</title>
+<meta name="description" content="لعبة تلاعب بالزمن: جمّد، اعكس، كرّر واسترجع الزمن بينما ذكاء اصطناعي يعيد تشكيل العالم حولك." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="bars">
+          <div class="bar"><span class="bar-label">الصحة</span><div class="bar-track"><div id="health-fill" class="bar-fill health"></div></div></div>
+          <div class="bar"><span class="bar-label">طاقة الزمن</span><div class="bar-track"><div id="energy-fill" class="bar-fill energy"></div></div></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span id="stat-time" class="stat-val">▶ ×1.0</span><span class="stat-key">الزمن</span></div>
+          <div class="stat"><span id="stat-style" class="stat-val">—</span><span class="stat-key">أسلوبك</span></div>
+          <div class="stat"><span id="stat-kills" class="stat-val">0</span><span class="stat-key">القتلى</span></div>
+          <div class="stat"><span id="stat-score" class="stat-val">0</span><span class="stat-key">النقاط</span></div>
+        </div>
+        <div class="director">
+          <span class="director-key">ضغط المدير</span>
+          <div class="pressure-track"><div id="pressure-fill" class="pressure-fill"></div></div>
+        </div>
+      </div>
+
+      <div id="log" class="log"></div>
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- Ability bar -->
+      <div class="abilities" id="ability-bar"></div>
+    </div>
+
+    <!-- Start screen -->
+    <div id="start" class="overlay">
+      <div class="panel">
+        <h1 class="title">الزمـن المكسـور</h1>
+        <p class="subtitle">B R O K E N &nbsp; T I M E</p>
+        <p class="pitch">
+          الزمن ليس خطاً مستقيماً هنا — بل مادة تُشكّلها.
+          جمّده، اعكسه، احبس أعداءك في حلقة، أو استرجع آخر لحظاتك.
+          لكن انتبه: <b>ذكاء اصطناعي يراقب أسلوبك</b> ويعيد كتابة قوانين الزمن ضدّك.
+        </p>
+        <div class="controls-grid" id="controls-grid"></div>
+        <button id="btn-start" class="cta">ابدأ اللعب ⏳</button>
+        <p class="hint">حرّك: <b>WASD</b> / الأسهم — على الجوال استخدم الأزرار</p>
+      </div>
+    </div>
+
+    <!-- Game over -->
+    <div id="gameover" class="overlay hidden">
+      <div class="panel">
+        <h1 class="title small">انكسر خطّك الزمني</h1>
+        <p id="go-summary" class="pitch"></p>
+        <button id="btn-restart" class="cta">خطّ زمني جديد ↺</button>
+      </div>
+    </div>
+
+    <!-- Mobile joystick -->
+    <div id="stick" class="stick hidden"><div id="stick-nub" class="stick-nub"></div></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+[package]
+name = "chronocore"
+description = "Deterministic, engine-agnostic time-simulation core for the game 'Broken Time' (الزمن المكسور)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+# Zero external dependencies on purpose:
+#   * guarantees a fast, offline, GPU-free build
+#   * keeps the simulation fully deterministic (our own seeded RNG)
+#   * lets `cargo test` run the entire game brain in milliseconds
+[dependencies]
+
+[dev-dependencies]

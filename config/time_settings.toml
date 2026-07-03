@@ -1,0 +1,23 @@
+# Time engine tuning — the feel of the core mechanic.
+# Consumed by the Bevy front-end (serde) and mirrored by chronocore::Config.
+
+[engine]
+default_speed = 1.0        # 1.0 = real time
+min_speed = 0.0            # fully stopped
+max_speed = 8.0            # hard ceiling
+
+[loop]
+default_duration_secs = 5.0
+
+[rewind]
+history_secs = 4.0         # how far back you can rewind
+sample_hz = 30.0           # snapshots per second (memory vs. smoothness)
+
+[abilities]
+# cost = chrono-energy, cooldown = real seconds
+freeze      = { cost = 20.0, cooldown = 2.5 }
+reverse_kill = { cost = 35.0, cooldown = 3.0 }
+loop_trap   = { cost = 25.0, cooldown = 4.0 }
+bullet_time = { cost = 18.0, cooldown = 2.0 }
+age_shift   = { cost = 15.0, cooldown = 1.5 }
+rewind      = { cost = 42.0, cooldown = 0.0 }

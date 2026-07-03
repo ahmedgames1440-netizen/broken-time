@@ -1,0 +1,25 @@
+# World & combat tuning.
+
+[arena]
+half_extent = 25.0         # square playfield: [-half, +half] on each axis
+
+[zones]
+# Starter districts painted at world start (kind, x, y, radius).
+seed = [
+  { kind = "stable",  x = 0.0,   y = 0.0,   radius = 7.0 },
+  { kind = "broken",  x = 12.5,  y = 12.5,  radius = 8.0 },
+  { kind = "chaotic", x = -13.7, y = -10.0, radius = 7.0 },
+]
+
+[enemies]
+base_speed = 3.0
+contact_radius = 1.2
+damage_per_second = 18.0
+lifespan_secs = 60.0        # aged past this → death by old age
+brute_chance = 0.22
+
+[waves]
+initial_interval = 2.4      # seconds between spawns
+min_interval = 0.9
+ramp = 0.02                 # interval shortens each wave
+max_alive = 26
